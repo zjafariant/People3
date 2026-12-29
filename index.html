@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>هُما | هماورد مردمی ایران</title>
+
+  <!-- Google Fonts: Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind theme tokens and Vazirmatn font family
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
+          colors: {
+            navy: { DEFAULT: '#0f2537', light: '#1a3a54', dark: '#091824' },
+            turquoise: { DEFAULT: '#0d9488', light: '#14b8a6', soft: '#f0fdfa' },
+            saffron: { DEFAULT: '#d97706', light: '#f59e0b', soft: '#fffbeb' },
+            surface: '#f8fafc',
+          },
+          boxShadow: {
+            soft: '0 4px 24px -4px rgba(15, 37, 55, 0.08)',
+            card: '0 2px 12px -2px rgba(15, 37, 55, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #f8fafc;
+      color: #0f2537;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hero-bg {
+      background-color: #0f2537;
+      background-image:
+        radial-gradient(rgba(217, 119, 6, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(13, 148, 136, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-modal { animation: fadeScale 0.2s ease-out forwards; }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-toast { animation: toastSlide 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-0">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Right-side Hamburger Menu Toggle -->
+        <button onclick="toggleDrawer(true)" class="p-2 rounded-xl text-navy hover:bg-slate-100 transition" aria-label="باز کردن منوی کشویی">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+
+        <!-- Brand Identity -->
+        <button onclick="switchTab('wall')" class="flex items-center gap-2.5 text-right focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-navy text-amber-400 flex items-center justify-center font-black text-base shadow-sm shrink-0">
+            هُما
+          </div>
+          <div>
+            <div class="font-black text-navy text-sm sm:text-base leading-tight">هُما | هماورد مردمی ایران</div>
+            <div class="text-[10px] text-slate-500 font-medium">همراهی و هم‌افزایی مردم</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Desktop Navigation (4 Core Tabs) -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="منوی اصلی">
+        <button data-tab="wall" onclick="switchTab('wall')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">دغدغه‌ها</button>
+        <button data-tab="sharif" onclick="switchTab('sharif')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">خیابان شریف</button>
+        <button data-tab="orgs" onclick="switchTab('orgs')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">مجموعه‌ها</button>
+        <button data-tab="capacities" onclick="switchTab('capacities')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">ظرفیت‌ها</button>
+      </nav>
+
+      <!-- Top-Left Soft Yellow Guidance Button -->
+      <button onclick="openGuidanceForm()" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200/90 text-xs font-extrabold transition shadow-sm" title="راهنمایی برای کمک">
+        <span class="w-4 h-4 rounded-full bg-amber-400/35 text-amber-950 flex items-center justify-center text-[11px] font-black leading-none">؟</span>
+        <span class="hidden sm:inline">راهنمایی برای کمک</span>
+        <span class="sm:hidden">راهنمایی</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== SIDE DRAWER ==================== -->
+  <div id="side-drawer" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex justify-start" onclick="if(event.target === this) toggleDrawer(false)">
+    <div class="bg-white w-80 max-w-full h-full p-5 flex flex-col justify-between shadow-2xl animate-modal">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div>
+            <div class="font-black text-navy text-base">منوی هُما</div>
+            <div class="text-[11px] text-slate-500">همراهی و هم‌افزایی مردم</div>
+          </div>
+          <button onclick="toggleDrawer(false)" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+        </div>
+        <nav class="space-y-1.5">
+          <button onclick="switchTab('wall'); toggleDrawer(false);" class="w-full text-right px-4 py-2.5 rounded-xl font-bold text-sm text-navy hover:bg-slate-100 transition">دیوار دغدغه‌ها و ایده‌ها</button>
+          <button onclick="switchTab('sharif'); toggleDrawer(false);" class="w-full text-right px-4 py-2.5 rounded-xl font-bold text-sm text-navy hover:bg-slate-100 transition">خیابان شریف</button>
+          <button onclick="switchTab('orgs'); toggleDrawer(false);" class="w-full text-right px-4 py-2.5 rounded-xl font-bold text-sm text-navy hover:bg-slate-100 transition">مجموعه‌ها و شرکت‌ها</button>
+          <button onclick="switchTab('capacities'); toggleDrawer(false);" class="w-full text-right px-4 py-2.5 rounded-xl font-bold text-sm text-navy hover:bg-slate-100 transition">بانک ظرفیت‌ها</button>
+          <button onclick="switchTab('cores'); toggleDrawer(false);" class="w-full text-right px-4 py-2.5 rounded-xl font-bold text-sm text-navy hover:bg-slate-100 transition">هسته‌های فعال</button>
+          <button onclick="switchTab('about'); toggleDrawer(false);" class="w-full text-right px-4 py-2.5 rounded-xl font-bold text-sm text-navy hover:bg-slate-100 transition">درباره ما</button>
+        </nav>
+      </div>
+      <div class="pt-4 border-t border-slate-100">
+        <button onclick="openModal('admin-auth-modal'); toggleDrawer(false);" class="w-full py-2.5 rounded-xl bg-surface hover:bg-slate-100 border border-slate-200 text-xs font-bold text-navy transition">
+          پنل هماهنگی (ادمین ۱۴۰۴)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN LAYOUT WITH PERSISTENT RIZQ SIDEBAR ==================== -->
+  <div class="max-w-[1440px] w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- MAIN COLUMN -->
+    <div class="lg:col-span-8 xl:col-span-9 space-y-5 min-w-0">
+
+      <!-- HERO SECTION (Without extra Sharif Street card below) -->
+      <section class="hero-bg rounded-3xl p-5 sm:p-7 text-white shadow-soft">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              عاملیت مردمی • تیم‌سازی خودجوش • حذف واسطه‌ها
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-black leading-snug">
+              هُما | <span class="text-amber-400">هماورد مردمی ایران</span>
+            </h1>
+            <div class="text-sm sm:text-base font-bold text-teal-300">همراهی و هم‌افزایی مردم</div>
+            <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
+              سامانه‌ای برای خروج از انفعال و حالت کارمندی، هویت‌بخشی و پیوند بی‌واسطه دغدغه‌مندان، ظرفیت‌ها و مجموعه‌ها؛ تا هر ایده و مسئله‌ای در میدان به تیم و اقدام واقعی تبدیل شود.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 shrink-0">
+            <button onclick="openModal('concern-modal')" class="px-5 py-3 rounded-2xl bg-saffron hover:bg-saffron-light text-white font-extrabold text-xs sm:text-sm shadow-md transition">
+              + ثبت دغدغه یا ایده
+            </button>
+            <button onclick="openModal('capacity-modal')" class="px-5 py-3 rounded-2xl bg-turquoise hover:bg-turquoise-light text-white font-extrabold text-xs sm:text-sm shadow-md transition">
+              + ثبت ظرفیت و تخصص
+            </button>
+            <button onclick="openModal('org-modal')" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-extrabold text-xs sm:text-sm transition">
+              + ثبت مجموعه یا شرکت
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-5 mt-5 border-t border-white/15">
+          <div class="bg-white/10 rounded-2xl p-2.5 text-center">
+            <div id="stat-concerns" class="text-xl font-black text-white">۰</div>
+            <div class="text-[11px] text-slate-300">دغدغه و ایده</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-2.5 text-center">
+            <div id="stat-shifts" class="text-xl font-black text-amber-300">۰</div>
+            <div class="text-[11px] text-slate-300">شیفت خیابان شریف</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-2.5 text-center">
+            <div id="stat-orgs" class="text-xl font-black text-teal-300">۰</div>
+            <div class="text-[11px] text-slate-300">مجموعه و شرکت</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-2.5 text-center">
+            <div id="stat-ideas" class="text-xl font-black text-emerald-300">۰</div>
+            <div class="text-[11px] text-slate-300">ایده و پیام</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Direct Access Card for Sharif Street Current Operations -->
+      <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-turquoise/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-turquoise-soft text-turquoise text-[11px] font-extrabold">بازوی عملیاتی</span>
+            <h2 class="font-black text-base text-navy">مشارکت در کارهای جاری خیابان شریف</h2>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            رزرو شیفت و همکاری در میز برکت، میز خدمت، میز علمی، اجرائیات، چای‌خانه، لیوان شستن و آماده‌سازی لقمه‌ها.
+          </p>
+        </div>
+        <button onclick="switchTab('sharif')" class="shrink-0 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-extrabold transition shadow-sm">
+          ورود به شیفت‌بندی خیابان شریف ←
+        </button>
+      </section>
+
+      <!-- TAB CONTENT AREA -->
+      <main class="space-y-5">
+
+        <!-- TAB 1: WALL OF CONCERNS -->
+        <section id="tab-wall" class="tab-section space-y-4">
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/70 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <input id="wall-search" type="text" oninput="renderWall()" placeholder="جستجو در عنوان، توضیحات، محله یا نام همراه..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white transition" />
+                <svg class="w-5 h-5 text-slate-400 absolute right-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                </svg>
+              </div>
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button data-wall-filter="all" onclick="setWallFilter('all')" class="wall-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">همه</button>
+                <button data-wall-filter="recruiting" onclick="setWallFilter('recruiting')" class="wall-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">در حال جذب</button>
+                <button data-wall-filter="core" onclick="setWallFilter('core')" class="wall-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">هسته فعال</button>
+              </div>
+            </div>
+          </div>
+          <div id="concerns-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- TAB 2: SHARIF STREET -->
+        <section id="tab-sharif" class="tab-section hidden space-y-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-slate-200/70 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="font-black text-lg text-navy">خیابان شریف — مشارکت در کارهای جاری</h2>
+                <p class="text-xs text-slate-500 mt-0.5">رزرو شیفت برای میز برکت، میز خدمت، میز علمی، اجرائیات، چای‌خانه، لیوان شستن و آماده‌سازی لقمه‌ها.</p>
+              </div>
+              <div class="flex items-center gap-1.5 bg-surface p-1 rounded-xl border border-slate-200 shrink-0">
+                <button id="sharif-sub-schedule" onclick="setSharifSubTab('schedule')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-navy text-white">کارهای جاری</button>
+                <button id="sharif-sub-mine" onclick="setSharifSubTab('mine')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600">رزروهای من (<span id="my-res-count">۰</span>)</button>
+              </div>
+            </div>
+            <div id="sharif-days-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1"></div>
+          </div>
+          <div id="sharif-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          <div id="sharif-mine-view" class="hidden space-y-3"></div>
+        </section>
+
+        <!-- TAB 3: ORGANIZATIONS -->
+        <section id="tab-orgs" class="tab-section hidden space-y-4">
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-black text-lg text-navy">مجموعه‌ها و شرکت‌ها</h2>
+              <p class="text-xs text-slate-500 mt-0.5">اتصال مستقیم نیازها و امکانات مجموعه‌های مردمی و تخصصی.</p>
+            </div>
+            <button onclick="openModal('org-modal')" class="px-4 py-2.5 rounded-xl bg-navy text-white text-xs font-extrabold shrink-0">+ ثبت مجموعه</button>
+          </div>
+          <div id="orgs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- TAB 4: CAPACITIES -->
+        <section id="tab-capacities" class="tab-section hidden space-y-4">
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-black text-lg text-navy">بانک ظرفیت‌ها و تخصص‌ها</h2>
+              <p class="text-xs text-slate-500 mt-0.5">سرمایه‌های انسانی آماده برای ورود به هسته‌های اقدام.</p>
+            </div>
+            <button onclick="openModal('capacity-modal')" class="px-4 py-2.5 rounded-xl bg-turquoise text-white text-xs font-extrabold shrink-0">+ ثبت ظرفیت</button>
+          </div>
+          <div id="capacities-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- TAB 5: ACTIVE CORES (via Side Drawer) -->
+        <section id="tab-cores" class="tab-section hidden space-y-4">
+          <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-200/70">
+            <h2 class="font-black text-lg text-navy">هسته‌های فعال (۳+ داوطلب آماده اقدام)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">تیم‌هایی که به‌جای انتظار، با چک‌لیست اقدام وارد مرحله اجرا شده‌اند.</p>
+          </div>
+          <div id="cores-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- TAB 6: ABOUT & GUIDANCE (via Side Drawer & Top-Left Button) -->
+        <section id="tab-about" class="tab-section hidden space-y-5">
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/70 space-y-3">
+            <h2 class="font-black text-xl text-navy">درباره هُما (هماورد مردمی ایران)</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>هُما</strong> برای حذف واسطه‌های فرساینده و بازگرداندن عاملیت به خود مردم طراحی شده است. در این نظام، افراد از حالت کارمندی و منفعل خارج می‌شوند، هویت و نقش میدانی می‌گیرند و با تشکیل تیم‌های خودجوش، مسائل را در عمل حل می‌کنند.
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              در هُما تعاملات میان افراد، مستقیم و هم‌سطح است و برای حفظ اعتماد و امنیت اطلاعات تماس، پیام‌های مستقیم با نظارت تیم هماهنگی به مخاطب منتقل می‌شوند.
+            </p>
+          </div>
+
+          <div id="guidance-form-card" class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/70 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start transition">
+            <div class="lg:col-span-5 space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-saffron-soft text-amber-900 text-[11px] font-extrabold">راهنمایی برای کمک</span>
+              <h3 class="font-black text-lg text-navy">چطور می‌توانیم کنار هم قدم برداریم؟</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                اگر می‌خواهی بدانی از کجا شروع کنی یا در کدام تیم و کار میدانی مؤثرتر هستی، این فرم کوتاه را بفرست تا تیم هماهنگی در فرصت مناسب با تو هم‌فکری کند.
+              </p>
+            </div>
+            <form onsubmit="handleGuidanceSubmit(event)" class="lg:col-span-7 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="g-name" type="text" required placeholder="نام و نام خانوادگی *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise" />
+                <input id="g-phone" type="tel" required dir="ltr" placeholder="شماره تماس (محرمانه) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm text-left focus:outline-none focus:border-turquoise" />
+              </div>
+              <select id="g-topic" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise">
+                <option value="شروع همکاری و انتخاب مسیر">نیاز به راهنمایی برای شروع همکاری و انتخاب مسیر</option>
+                <option value="حضور در کارهای جاری خیابان شریف">علاقه‌مند به حضور در کارهای جاری خیابان شریف</option>
+                <option value="آماده هم‌فکری و راهنمایی دیگران">آماده هم‌فکری و راهنمایی دیگران</option>
+              </select>
+              <textarea id="g-note" required rows="3" placeholder="کوتاه بگو چه زمانی داری، چه مهارتی بلدی یا چه دغدغه‌ای را می‌خواهی دنبال کنی *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm resize-none focus:outline-none focus:border-turquoise"></textarea>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-extrabold transition">ارسال برای هم‌فکری و راهنمایی</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- PERSISTENT LEFT/END SIDEBAR (DESKTOP): SPIRITUAL RIZQ -->
+    <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-20 space-y-4">
+      <div class="bg-white rounded-3xl shadow-soft border border-slate-200/80 overflow-hidden">
+        <div class="bg-navy text-white p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-black text-sm flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              رزق معنوی
+            </div>
+            <div class="text-[10px] text-slate-300 mt-0.5">ثبت سهم ختم و ذکر</div>
+          </div>
+          <div class="bg-white/10 rounded-xl px-2.5 py-1.5 text-center shrink-0">
+            <div id="sidebar-rizq-total" class="text-sm font-black text-amber-300">۰</div>
+            <div class="text-[9px] text-slate-200">مجموع کل</div>
+          </div>
+        </div>
+
+        <div id="rizq-desktop-list" class="p-3.5 space-y-2.5 max-h-[55vh] overflow-y-auto"></div>
+
+        <div class="p-3.5 bg-surface border-t border-slate-200/80">
+          <form onsubmit="handleAddRizqItem(event, 'desktop')" class="flex gap-1.5">
+            <input id="rizq-add-desktop" type="text" required placeholder="افزودن مورد رزق جدید..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-turquoise" />
+            <button type="submit" class="px-3 py-2 rounded-xl bg-turquoise hover:bg-turquoise-light text-white text-xs font-extrabold shrink-0">+</button>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ==================== MOBILE FLOATING RIZQ BUTTON & DRAWER ==================== -->
+  <button onclick="openRizqDrawer()" class="lg:hidden fixed bottom-20 left-4 z-40 flex items-center gap-2 bg-navy text-white px-4 py-2.5 rounded-full shadow-xl border border-amber-400/50 text-xs font-extrabold">
+    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+    <span>رزق معنوی</span>
+    <span id="mobile-fab-rizq-total" class="px-2 py-0.5 rounded-full bg-amber-400 text-navy text-[10px] font-black">۰</span>
+  </button>
+
+  <div id="rizq-mobile-drawer" class="lg:hidden fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-end" onclick="if(event.target === this) closeRizqDrawer()">
+    <div class="bg-white rounded-t-3xl w-full max-h-[85vh] flex flex-col shadow-2xl animate-modal overflow-hidden">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-black text-base">رزق معنوی</h3>
+          <p class="text-[11px] text-slate-300">مجموع کل: <span id="drawer-rizq-total" class="text-amber-300 font-bold">۰</span></p>
+        </div>
+        <button onclick="closeRizqDrawer()" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">بستن ✕</button>
+      </div>
+      <div id="rizq-mobile-list" class="p-4 space-y-2.5 overflow-y-auto flex-1"></div>
+      <div class="p-4 bg-surface border-t border-slate-200">
+        <form onsubmit="handleAddRizqItem(event, 'mobile')" class="flex gap-2">
+          <input id="rizq-add-mobile" type="text" required placeholder="افزودن مورد رزق جدید..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-turquoise text-white text-xs font-extrabold">افزودن</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER WITH ADMIN PANEL ==================== -->
+  <footer class="mt-auto border-t border-slate-200/80 bg-white py-5 px-4">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div><strong>هُما | هماورد مردمی ایران</strong> — همراهی و هم‌افزایی مردم</div>
+      <button onclick="openModal('admin-auth-modal')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface hover:bg-slate-100 border border-slate-200 text-navy font-bold transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+        </svg>
+        <span>پنل مدیریتی و نظارت (ادمین ۱۴۰۴)</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE BOTTOM NAV (Strictly 4 Primary Tabs) ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg px-2 py-1.5 grid grid-cols-4 gap-1 text-center" aria-label="منوی موبایل">
+    <button data-tab="wall" onclick="switchTab('wall')" class="mobile-nav-btn py-1.5 rounded-xl text-[11px] font-bold transition">دغدغه‌ها</button>
+    <button data-tab="sharif" onclick="switchTab('sharif')" class="mobile-nav-btn py-1.5 rounded-xl text-[11px] font-bold transition">خیابان شریف</button>
+    <button data-tab="orgs" onclick="switchTab('orgs')" class="mobile-nav-btn py-1.5 rounded-xl text-[11px] font-bold transition">مجموعه‌ها</button>
+    <button data-tab="capacities" onclick="switchTab('capacities')" class="mobile-nav-btn py-1.5 rounded-xl text-[11px] font-bold transition">ظرفیت‌ها</button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal: Add Concern -->
+  <div id="concern-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('concern-modal')">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">ثبت دغدغه یا ایده</h3>
+        <button onclick="closeModal('concern-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <form onsubmit="handleConcernSubmit(event)" class="space-y-3">
+        <input id="c-title" type="text" required placeholder="عنوان کوتاه دغدغه یا ایده *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+        <input id="c-area" type="text" required placeholder="محله یا محدوده *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+        <textarea id="c-details" required rows="3" placeholder="توضیحات تکمیلی مسئله و چرایی اهمیت آن *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm resize-none"></textarea>
+        <input id="c-goals" type="text" required placeholder="اهداف عملیاتی (با ویرگول جدا کنید) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="c-author" type="text" required placeholder="نام و نام خانوادگی *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+          <input id="c-phone" type="tel" required dir="ltr" placeholder="شماره تماس (محرمانه) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm text-left" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-saffron hover:bg-saffron-light text-white font-extrabold text-sm transition">ثبت در دیوار دغدغه‌ها</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Idea / Suggestion -->
+  <div id="idea-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('idea-modal')">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">+ ثبت ایده و پیشنهاد</h3>
+        <button onclick="closeModal('idea-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <form onsubmit="handleIdeaSubmit(event)" class="space-y-3">
+        <input type="hidden" id="idea-concern-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="idea-author" type="text" required placeholder="نام و نام خانوادگی *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+          <input id="idea-phone" type="tel" required dir="ltr" placeholder="شماره تماس (محرمانه) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm text-left" />
+        </div>
+        <textarea id="idea-text" required rows="3" placeholder="ایده، پیشنهاد یا راهکار عملی شما *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm resize-none"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-turquoise hover:bg-turquoise-light text-white font-extrabold text-sm transition">ثبت ایده و پیشنهاد</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Action Readiness -->
+  <div id="action-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('action-modal')">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">اعلام آمادگی برای اقدام</h3>
+        <button onclick="closeModal('action-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <div id="action-target-label" class="text-xs font-bold text-navy bg-surface border border-slate-200 px-3 py-2 rounded-xl mb-3"></div>
+      <form onsubmit="handleActionSubmit(event)" class="space-y-3">
+        <input type="hidden" id="action-concern-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="act-name" type="text" required placeholder="نام و نام خانوادگی *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+          <input id="act-phone" type="tel" required dir="ltr" placeholder="شماره تماس (محرمانه) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm text-left" />
+        </div>
+        <input id="act-role" type="text" required placeholder="نقش، مهارت یا توانمندی پیشنهادی *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-extrabold text-sm transition">ثبت نهایی آمادگی</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Private Peer-to-Peer Messaging (Under Coordination Team Supervision) -->
+  <div id="pm-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('pm-modal')">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-black text-lg text-navy">گفت‌وگوی مستقیم و ارتباط با همراهان</h3>
+        <button onclick="closeModal('pm-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <div id="pm-target-label" class="text-xs font-bold text-amber-900 bg-saffron-soft border border-amber-200 px-3 py-2 rounded-xl mb-2"></div>
+      <p class="text-[11px] text-slate-500 mb-3 leading-relaxed">
+        پیام شما محرمانه ثبت می‌شود و در صفحه عمومی نمایش داده نخواهد شد؛ تیم هماهنگی هُما این ارتباط را با نظارت و حفظ حریم خصوصی به همراه یا مجموعه مورد نظر می‌رساند.
+      </p>
+      <form onsubmit="handlePrivateMessageSubmit(event)" class="space-y-3">
+        <input type="hidden" id="pm-target-type" />
+        <input type="hidden" id="pm-target-id" />
+        <input type="hidden" id="pm-target-label-val" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="pm-name" type="text" required placeholder="نام و نام خانوادگی *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+          <input id="pm-phone" type="tel" required dir="ltr" placeholder="شماره تماس (محرمانه) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm text-left" />
+        </div>
+        <textarea id="pm-text" required rows="3" placeholder="متن پیام، پیشنهاد همکاری یا درخواست ارتباط مستقیم *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm resize-none"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-saffron hover:bg-saffron-light text-white font-extrabold text-sm transition">ارسال پیام (با نظارت تیم هماهنگی)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Sharif Street Shift Reservation -->
+  <div id="shift-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('shift-modal')">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-black text-lg text-navy">رزرو شیفت در خیابان شریف</h3>
+        <button onclick="closeModal('shift-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <div id="shift-target-label" class="text-xs font-bold text-turquoise bg-turquoise-soft border border-turquoise/20 px-3 py-2 rounded-xl mb-3"></div>
+      <form onsubmit="handleShiftSubmit(event)" class="space-y-3">
+        <input type="hidden" id="shift-task-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="sh-name" type="text" required placeholder="نام و نام خانوادگی *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+          <input id="sh-phone" type="tel" required dir="ltr" placeholder="شماره تماس (محرمانه) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm text-left" />
+        </div>
+        <textarea id="sh-note" required rows="2" placeholder="توضیح کوتاه (ساعت حضور، نوع محصول یا خدمت) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm resize-none"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-turquoise hover:bg-turquoise-light text-white font-extrabold text-sm transition">تایید و ثبت شیفت</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Register Organization -->
+  <div id="org-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('org-modal')">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">ثبت مجموعه یا شرکت</h3>
+        <button onclick="closeModal('org-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <form onsubmit="handleOrgSubmit(event)" class="space-y-3">
+        <input id="o-name" type="text" required placeholder="نام مجموعه یا شرکت *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="o-type" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm">
+            <option value="گروه مردمی/جهادی">گروه مردمی/جهادی</option>
+            <option value="شرکت و استارتاپ">شرکت و استارتاپ</option>
+            <option value="کسب‌وکار محلی">کسب‌وکار محلی</option>
+            <option value="انجمن دانشجویی">انجمن دانشجویی</option>
+          </select>
+          <input id="o-area" type="text" required placeholder="محدوده فعالیت *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+        </div>
+        <textarea id="o-bio" required rows="3" placeholder="معرفی کامل مجموعه، رسالت و زمینه فعالیت *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm resize-none"></textarea>
+        <textarea id="o-needs" required rows="2" placeholder="نیازهای کلیدی مجموعه *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm resize-none"></textarea>
+        <textarea id="o-support" required rows="2" placeholder="امکانات قابل ارائه *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm resize-none"></textarea>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="o-rep" type="text" required placeholder="نام رابط مجموعه *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+          <input id="o-phone" type="tel" required dir="ltr" placeholder="شماره تماس (محرمانه) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm text-left" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-extrabold text-sm transition">ثبت مجموعه</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Register Capacity -->
+  <div id="capacity-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('capacity-modal')">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">ثبت ظرفیت و تخصص</h3>
+        <button onclick="closeModal('capacity-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <form onsubmit="handleCapacitySubmit(event)" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="cap-name" type="text" required placeholder="نام و نام خانوادگی *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+          <input id="cap-phone" type="tel" required dir="ltr" placeholder="شماره تماس (محرمانه) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm text-left" />
+        </div>
+        <input id="cap-skills" type="text" required placeholder="تخصص‌ها و مهارت‌ها *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+        <input id="cap-hours" type="text" required placeholder="زمان آزاد (مثلاً ۴ ساعت در هفته) *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm" />
+        <textarea id="cap-bio" required rows="3" placeholder="معرفی کوتاه، سوابق و تجربه‌ها *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm resize-none"></textarea>
+        <div class="space-y-1.5 bg-surface p-3 rounded-xl border border-slate-200">
+          <label for="cap-resume-file" class="block text-xs font-bold text-navy">آپلود رزومه (PDF / Word / تصویر تا ۱.۵ مگابایت)</label>
+          <input id="cap-resume-file" type="file" accept=".pdf,.doc,.docx,.txt,image/*" class="w-full text-xs text-slate-600 file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-turquoise-soft file:text-turquoise hover:file:bg-teal-100 cursor-pointer" />
+          <input id="cap-resume-link" type="url" dir="ltr" placeholder="لینک رزومه آنلاین (مثلاً LinkedIn یا Google Drive)" class="w-full mt-1.5 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-left" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-turquoise hover:bg-turquoise-light text-white font-extrabold text-sm transition">ثبت در بانک ظرفیت‌ها</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Auth -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('admin-auth-modal')">
+    <div class="bg-white rounded-3xl w-full max-w-xs p-6 shadow-2xl animate-modal text-center">
+      <h3 class="font-black text-base text-navy mb-1">پنل مدیریتی و نظارت هُما</h3>
+      <p class="text-xs text-slate-500 mb-4">رمز عبور: 1404</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input id="admin-pass" type="password" inputmode="numeric" required placeholder="••••" class="w-full text-center tracking-widest text-lg font-bold px-4 py-2.5 rounded-xl bg-surface border border-slate-200" />
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('admin-auth-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">انصراف</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navy text-white text-xs font-bold">ورود</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Panel -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden bg-navy/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" onclick="if(event.target === this) closeModal('admin-panel-modal')">
+    <div class="bg-surface rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-modal">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-black text-base">پنل مدیریتی و نظارت هُما</h3>
+          <p class="text-[11px] text-slate-300">نظارت بر پیام‌های مستقیم، مدیریت خیابان شریف، اطلاعات تماس محرمانه و خروجی CSV فارسی</p>
+        </div>
+        <button onclick="closeModal('admin-panel-modal')" class="px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold">بستن ✕</button>
+      </div>
+
+      <div class="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button data-admin-tab="messages" onclick="switchAdminTab('messages')" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold">صندوق پیام‌ها و نظارت</button>
+        <button data-admin-tab="sharif" onclick="switchAdminTab('sharif')" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold">مدیریت خیابان شریف</button>
+        <button data-admin-tab="data" onclick="switchAdminTab('data')" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold">دغدغه‌ها، ایده‌ها و راهنمایی‌ها</button>
+        <button data-admin-tab="csv" onclick="switchAdminTab('csv')" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold">خروجی CSV فارسی</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+        <!-- Admin Tab 1: Private Messages Inbox -->
+        <div id="admin-view-messages" class="admin-view space-y-3">
+          <div id="admin-messages-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Admin Tab 2: Sharif Street Manager -->
+        <div id="admin-view-sharif" class="admin-view hidden space-y-4">
+          <form onsubmit="handleAdminAddSharifTask(event)" class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <input id="st-title" type="text" required placeholder="عنوان کار (مثلاً: میز کتاب)" class="p-2.5 rounded-xl bg-surface border border-slate-200" />
+            <input id="st-cap" type="number" min="1" max="50" required placeholder="ظرفیت روزانه" class="p-2.5 rounded-xl bg-surface border border-slate-200" />
+            <input id="st-desc" type="text" required placeholder="توضیح کوتاه کار..." class="p-2.5 rounded-xl bg-surface border border-slate-200 sm:col-span-2" />
+            <button type="submit" class="sm:col-span-4 py-2.5 rounded-xl bg-turquoise text-white font-extrabold">+ افزودن کار جاری</button>
+          </form>
+          <div id="admin-sharif-tasks" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2">
+            <h4 class="font-extrabold text-sm text-navy">لیست رزروهای شیفت (با شماره محرمانه)</h4>
+            <div id="admin-sharif-res" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Full Data -->
+        <div id="admin-view-data" class="admin-view hidden space-y-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2">
+            <h4 class="font-extrabold text-sm text-navy">دغدغه‌ها و اقدام‌کنندگان (با شماره محرمانه)</h4>
+            <div id="admin-concerns-list" class="space-y-2"></div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2">
+            <h4 class="font-extrabold text-sm text-navy">متخصص‌ها و رزومه‌های ثبت‌شده</h4>
+            <div id="admin-capacities-list" class="space-y-2"></div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2">
+            <h4 class="font-extrabold text-sm text-navy">درخواست‌های راهنمایی برای کمک</h4>
+            <div id="admin-guidance-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 4: CSV Export -->
+        <div id="admin-view-csv" class="admin-view hidden">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <button onclick="exportCSV('concerns')" class="p-3 rounded-xl bg-saffron text-white font-extrabold">CSV دغدغه‌ها</button>
+            <button onclick="exportCSV('sharif')" class="p-3 rounded-xl bg-navy text-white font-extrabold">CSV رزروهای خیابان شریف</button>
+            <button onclick="exportCSV('rizq')" class="p-3 rounded-xl bg-amber-700 text-white font-extrabold">CSV رزق معنوی</button>
+            <button onclick="exportCSV('orgs')" class="p-3 rounded-xl bg-turquoise text-white font-extrabold">CSV مجموعه‌ها</button>
+            <button onclick="exportCSV('capacities')" class="p-3 rounded-xl bg-slate-800 text-white font-extrabold">CSV ظرفیت‌ها</button>
+            <button onclick="exportCSV('messages')" class="p-3 rounded-xl bg-indigo-700 text-white font-extrabold">CSV صندوق پیام‌ها</button>
+            <button onclick="exportCSV('guidance')" class="p-3 rounded-xl bg-emerald-700 text-white font-extrabold sm:col-span-2 md:col-span-3">CSV فرم‌های راهنمایی</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-6 md:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'homa_interactive_v5';
+    const CORE_THRESHOLD = 3;
+    const DAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+
+    const DEFAULT_DATA = {
+      rizqCounters: [
+        { id: 'rz-1', title: 'ختم قرآن', unit: 'ختم / جزء', count: 14 },
+        { id: 'rz-2', title: 'صلوات', unit: 'عدد', count: 1500 },
+        { id: 'rz-3', title: 'زیارت عاشورا', unit: 'بار', count: 38 },
+        { id: 'rz-4', title: 'سوره فتح', unit: 'بار', count: 52 },
+        { id: 'rz-5', title: '۱۴ صحیفه سجادیه', unit: 'دوره', count: 6 },
+        { id: 'rz-6', title: 'توسل', unit: 'بار', count: 31 },
+        { id: 'rz-7', title: 'حدیث کسا', unit: 'بار', count: 27 }
+      ],
+      concerns: [
+        {
+          id: 'c-1',
+          title: 'هم‌رسانی پروژه‌های پایان‌نامه کاربردی با نیاز واقعی مجموعه‌های مردمی',
+          area: 'دانشگاه شریف و محلات',
+          details: 'هدف این تیم حذف فاصله میان پژوهش‌های دانشگاهی و گره‌های واقعی است تا دانشجویان و مجموعه‌ها در قالب هسته‌های عمل‌گرا کنار هم بایستند.',
+          goals: ['شناسایی ۱۰ نیاز واقعی', 'تشکیل هسته عمل‌گرا', 'تحویل خروجی قابل اجرا'],
+          author: 'مهدی رضایی',
+          authorFirst: 'مهدی',
+          phone: '09123456701',
+          tasks: [
+            { text: 'جمع‌آوری لیست اولیه نیازها', done: true },
+            { text: 'هماهنگی با گروه‌های دانشجویی', done: false }
+          ],
+          actors: [
+            { name: 'مهدی رضایی', phone: '09123456701', role: 'هماهنگی' },
+            { name: 'سارا محمدی', phone: '09123456702', role: 'مستندسازی' },
+            { name: 'علی جلالی', phone: '09123456703', role: 'ارتباطات علمی' }
+          ],
+          ideas: [
+            { author: 'علی جلالی', phone: '09123456703', text: 'تدوین بانک مسئله فصلی با همکاری انجمن‌ها' }
+          ]
+        },
+        {
+          id: 'c-2',
+          title: 'راه‌اندازی حلقه پشتیبانی درسی و مشاوره برای ورودی‌های جدید',
+          area: 'دانشگاه‌های تهران',
+          details: 'تیم‌سازی خودجوش بین دانشجویان سال بالایی و ورودی‌های جدید برای رفع اشکال مستمر و هم‌فکری تحصیلی.',
+          goals: ['تدوین برنامه هفتگی', 'تخصیص منتور برای هر درس'],
+          author: 'زهرا کریمی',
+          authorFirst: 'زهرا',
+          phone: '09198765401',
+          tasks: [{ text: 'فراخوان منتورهای داوطلب', done: false }],
+          actors: [{ name: 'زهرا کریمی', phone: '09198765401', role: 'هماهنگی' }],
+          ideas: []
+        }
+      ],
+      sharifTasks: [
+        { id: 'miz-barakat', title: 'میز برکت', cap: 2, desc: 'عرضه و فروش محصولات تولیدی و دست‌ساز مردم برای حمایت از تولید.' },
+        { id: 'miz-khedmat', title: 'میز خدمت', cap: 2, desc: 'ارائه رایگان مهارت، تخصص و خدمت به مردم.' },
+        { id: 'miz-elmi', title: 'میز علمی', cap: 2, desc: 'ارائه و آموزش آزمایش‌های جذاب علمی در تجمعات.' },
+        { id: 'ops', title: 'اجرائیات', cap: 3, desc: 'چیدمان و هماهنگی قبل، حین و بعد از تجمعات.' },
+        { id: 'tea', title: 'چای‌خانه', cap: 3, desc: 'دم‌کردن چای و پذیرایی صمیمی از حاضران.' },
+        { id: 'wash', title: 'لیوان شستن', cap: 3, desc: 'شست‌وشو و نظافت ظروف در طول تجمع.' },
+        { id: 'sandwich', title: 'آماده‌سازی لقمه‌ها', cap: 2, desc: 'تهیه و بسته‌بندی لقمه‌های ساده و سالم.' }
+      ],
+      shiftReservations: [],
+      orgs: [
+        {
+          id: 'o-1',
+          name: 'گروه مردمی همسایه‌یار شرق',
+          type: 'گروه مردمی/جهادی',
+          area: 'تهران، نارمک',
+          bio: 'شبکه محلی داوطلبان شرق تهران که از سال ۱۳۹۹ برای حل گره‌های آموزشی، حقوقی و پشتیبانی خانواده‌های محله به‌صورت خودجوش فعالیت می‌کند.',
+          needs: 'همراه رسانه‌ای و مشاور حقوقی',
+          support: 'سالن جلسات و شبکه محلی',
+          rep: 'قاسمی',
+          phone: '09121112233',
+          linkedMembers: ['مهدی رضایی', 'سارا محمدی']
+        },
+        {
+          id: 'o-2',
+          name: 'کارگاه خیاطی بانوان مهر',
+          type: 'کسب‌وکار محلی',
+          area: 'تهرانپارس',
+          bio: 'کارگاه تولیدی و آموزشی بانوان سرپرست خانوار در تهرانپارس با تمرکز بر دوخت پوشاک کاربردی و مهارت‌آموزی به نوجوانان محله.',
+          needs: 'عکاسی محصول و فروش آنلاین',
+          support: 'آموزش رایگان به ۲ نوجوان',
+          rep: 'طاهری',
+          phone: '09192223344',
+          linkedMembers: ['زهرا کریمی']
+        }
+      ],
+      capacities: [
+        {
+          id: 'cap-1',
+          name: 'سارا محمدی',
+          skills: 'برنامه‌ریزی و مشاوره آموزشی',
+          hours: '۴ ساعت در هفته',
+          phone: '09120001122',
+          bio: 'کارشناس ارشد برنامه‌ریزی آموزشی با ۵ سال سابقه راهبری حلقه‌های یادگیری، منتورینگ دانشجویان و مستندسازی پروژه‌های مردمی.',
+          interests: 'هسته‌های آموزشی، محلات تهران، مستندسازی',
+          linkedTeams: ['گروه مردمی همسایه‌یار شرق', 'هم‌رسانی پروژه‌های پایان‌نامه کاربردی'],
+          resumeName: 'resume-sara-mohammadi.txt',
+          resumeData: '',
+          resumeUrl: ''
+        }
+      ],
+      privateMessages: [],
+      guidance: []
+    };
+
+    let appData = loadData();
+    let wallFilter = 'all';
+    let selectedDay = DAYS[0];
+    let sharifSubTab = 'schedule';
+
+    // Load persisted application state from localStorage safely
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return { ...DEFAULT_DATA, ...JSON.parse(raw) };
+      } catch (e) { console.error(e); }
+      saveData(DEFAULT_DATA);
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    // Persist application state to localStorage safely
+    function saveData(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj || appData)); } catch (e) { console.error(e); }
+    }
+
+    // Convert English digits to Persian digits for display
+    function toFa(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+
+    // Escape user-provided strings to prevent XSS in innerHTML templates
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    // Display a temporary toast notification
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const style = type === 'error' ? 'bg-rose-700 border-rose-300' : 'bg-navy border-amber-400';
+      el.className = `pointer-events-auto animate-toast ${style} text-white border-r-4 px-4 py-3 rounded-2xl shadow-lg text-xs font-bold`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function toggleDrawer(show) { document.getElementById('side-drawer').classList.toggle('hidden', !show); }
+    function openRizqDrawer() { document.getElementById('rizq-mobile-drawer').classList.remove('hidden'); }
+    function closeRizqDrawer() { document.getElementById('rizq-mobile-drawer').classList.add('hidden'); }
+
+    // Switch between primary/secondary view tabs and update active button styles
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = btn.dataset.tab === tab
+          ? 'nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-navy text-white shadow-sm'
+          : 'nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100';
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        btn.className = btn.dataset.tab === tab
+          ? 'mobile-nav-btn py-1.5 rounded-xl text-[11px] font-bold transition text-turquoise bg-turquoise-soft'
+          : 'mobile-nav-btn py-1.5 rounded-xl text-[11px] font-bold transition text-slate-500';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Open About tab and scroll directly to the guidance form
+    function openGuidanceForm() {
+      switchTab('about');
+      setTimeout(() => {
+        const card = document.getElementById('guidance-form-card');
+        if (!card) return;
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('ring-2', 'ring-amber-300');
+        document.getElementById('g-name')?.focus();
+        setTimeout(() => card.classList.remove('ring-2', 'ring-amber-300'), 1400);
+      }, 120);
+    }
+
+    // Filter concern wall by recruitment status
+    function setWallFilter(f) {
+      wallFilter = f;
+      document.querySelectorAll('.wall-chip').forEach(c => {
+        c.className = c.dataset.wallFilter === f
+          ? 'wall-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy text-white'
+          : 'wall-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-surface text-slate-600';
+      });
+      renderWall();
+    }
+
+    // Toggle between Sharif Street daily schedule and user's own reservations
+    function setSharifSubTab(sub) {
+      sharifSubTab = sub;
+      const b1 = document.getElementById('sharif-sub-schedule');
+      const b2 = document.getElementById('sharif-sub-mine');
+      const bar = document.getElementById('sharif-days-bar');
+      const v1 = document.getElementById('sharif-grid');
+      const v2 = document.getElementById('sharif-mine-view');
+      if (sub === 'schedule') {
+        b1.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-navy text-white';
+        b2.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600';
+        bar.classList.remove('hidden'); v1.classList.remove('hidden'); v2.classList.add('hidden');
+      } else {
+        b2.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-navy text-white';
+        b1.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600';
+        bar.classList.add('hidden'); v1.classList.add('hidden'); v2.classList.remove('hidden');
+      }
+      renderSharif();
+    }
+
+    // Refresh all visible sections and counters
+    function renderAll() {
+      const ideasTotal = appData.concerns.reduce((s, c) => s + c.ideas.length, 0) + appData.privateMessages.length;
+      document.getElementById('stat-concerns').textContent = toFa(appData.concerns.length);
+      document.getElementById('stat-shifts').textContent = toFa(appData.shiftReservations.length);
+      document.getElementById('stat-orgs').textContent = toFa(appData.orgs.length);
+      document.getElementById('stat-ideas').textContent = toFa(ideasTotal);
+      renderRizqPanel();
+      renderWall();
+      renderSharif();
+      renderOrgs();
+      renderCapacities();
+      renderCores();
+      if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) renderAdminAll();
+    }
+
+    // Render persistent Spiritual Rizq counters in both desktop sidebar and mobile drawer
+    function renderRizqPanel() {
+      const total = appData.rizqCounters.reduce((sum, r) => sum + Number(r.count || 0), 0);
+      document.getElementById('sidebar-rizq-total').textContent = toFa(total);
+      document.getElementById('mobile-fab-rizq-total').textContent = toFa(total);
+      document.getElementById('drawer-rizq-total').textContent = toFa(total);
+
+      const html = appData.rizqCounters.map(r => `
+        <div class="rounded-2xl bg-surface border border-slate-200/80 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-xs text-navy">${esc(r.title)}</div>
+              <div class="text-[10px] text-slate-500">${esc(r.unit)}</div>
+            </div>
+            <div class="text-lg font-black text-turquoise">${toFa(r.count)}</div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="addRizqCount('${r.id}', 1)" class="py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-navy text-[11px] font-black">+۱</button>
+            <button onclick="addRizqCount('${r.id}', 10)" class="py-1.5 rounded-lg bg-turquoise-soft hover:bg-teal-100 text-turquoise text-[11px] font-black">+۱۰</button>
+            <button onclick="addRizqCount('${r.id}', 100)" class="py-1.5 rounded-lg bg-saffron-soft hover:bg-amber-100 text-amber-900 text-[11px] font-black">+۱۰۰</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('rizq-desktop-list').innerHTML = html;
+      document.getElementById('rizq-mobile-list').innerHTML = html;
+    }
+
+    // Increment a Spiritual Rizq counter and persist to localStorage
+    function addRizqCount(id, delta) {
+      const r = appData.rizqCounters.find(x => x.id === id);
+      if (!r) return;
+      r.count = Number(r.count || 0) + delta;
+      saveData();
+      renderRizqPanel();
+      showToast(`+${toFa(delta)} به «${r.title}» اضافه شد.`);
+    }
+
+    // Add a new custom Spiritual Rizq counter item
+    function handleAddRizqItem(e, source) {
+      e.preventDefault();
+      const input = document.getElementById(source === 'desktop' ? 'rizq-add-desktop' : 'rizq-add-mobile');
+      const title = input.value.trim();
+      if (!title) return;
+      appData.rizqCounters.push({ id: 'rz-' + Date.now(), title, unit: 'سهم', count: 0 });
+      input.value = '';
+      saveData();
+      renderRizqPanel();
+      showToast(`مورد «${title}» اضافه شد.`);
+    }
+
+    // Render expandable concern cards
+    function renderWall() {
+      const q = (document.getElementById('wall-search')?.value || '').trim().toLowerCase();
+      const items = appData.concerns.filter(c => {
+        const isCore = c.actors.length >= CORE_THRESHOLD;
+        if (wallFilter === 'recruiting' && isCore) return false;
+        if (wallFilter === 'core' && !isCore) return false;
+        if (q && !`${c.title} ${c.area} ${c.details} ${c.authorFirst}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('concerns-grid').innerHTML = items.length ? items.map(c => {
+        const isCore = c.actors.length >= CORE_THRESHOLD;
+        return `
+          <article class="bg-white rounded-3xl p-5 border ${isCore ? 'border-emerald-200' : 'border-slate-200/80'} shadow-card space-y-4">
+            <div class="cursor-pointer space-y-1.5" onclick="toggleDetails('${c.id}')">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                <span class="px-2.5 py-0.5 rounded-lg bg-turquoise-soft text-turquoise font-bold">📍 ${esc(c.area)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg ${isCore ? 'bg-emerald-100 text-emerald-800' : 'bg-saffron-soft text-amber-800'} font-extrabold">${isCore ? `✓ هسته فعال (${toFa(c.actors.length)})` : `در حال جذب (${toFa(c.actors.length)})`}</span>
+              </div>
+              <h3 class="font-black text-base text-navy leading-relaxed">${esc(c.title)}</h3>
+              <span class="text-xs text-turquoise font-bold inline-block">مشاهده توضیحات تکمیلی، اهداف و ایده‌ها ▾</span>
+            </div>
+
+            <div id="details-${c.id}" class="hidden bg-surface p-4 rounded-2xl text-xs space-y-2.5 border border-slate-100">
+              <div><strong>توضیحات تکمیلی:</strong> ${esc(c.details)}</div>
+              <div><strong>اهداف عملیاتی:</strong> <ul class="list-disc pr-4 mt-1 space-y-0.5">${c.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>
+              <div class="text-slate-500">ثبت‌کننده: <strong class="text-navy">${esc(c.authorFirst)}</strong> (شماره تماس محرمانه)</div>
+              ${c.ideas.length ? `
+                <div class="pt-2 border-t border-slate-200/70 space-y-1.5">
+                  <div class="font-bold text-navy">ایده‌ها و پیشنهادهای ثبت‌شده:</div>
+                  ${c.ideas.map(i => `<div class="p-2.5 rounded-xl bg-white border border-slate-200/70"><strong>${esc(i.author.split(' ')[0])}:</strong> ${esc(i.text)}</div>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+              <button onclick="openIdeaModal('${c.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold transition">+ ثبت ایده و پیشنهاد</button>
+              <button onclick="openActionModal('${c.id}')" class="py-2.5 px-3 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-extrabold transition">اعلام آمادگی برای اقدام</button>
+            </div>
+            <button onclick="openPMModal('concern', '${c.id}', 'دغدغه: ${esc(c.title.slice(0, 36))} (همراه: ${esc(c.authorFirst)})')" class="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200/80 text-xs font-bold transition">
+              ✉ گفت‌وگوی مستقیم و ارتباط با همراهان
+            </button>
+          </article>
+        `;
+      }).join('') : `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500">موردی با این جستجو یا فیلتر پیدا نشد.</div>`;
+    }
+
+    function toggleDetails(id) {
+      document.getElementById(`details-${id}`)?.classList.toggle('hidden');
+    }
+
+    function openIdeaModal(id) {
+      document.getElementById('idea-concern-id').value = id;
+      openModal('idea-modal');
+    }
+
+    function handleIdeaSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('idea-concern-id').value;
+      const c = appData.concerns.find(x => x.id === id);
+      if (c) {
+        c.ideas.push({
+          author: document.getElementById('idea-author').value.trim(),
+          phone: document.getElementById('idea-phone').value.trim(),
+          text: document.getElementById('idea-text').value.trim()
+        });
+      }
+      saveData(); renderAll(); e.target.reset(); closeModal('idea-modal');
+      showToast('ایده و پیشنهاد شما ثبت شد.');
+    }
+
+    function openActionModal(id) {
+      const c = appData.concerns.find(x => x.id === id);
+      document.getElementById('action-concern-id').value = id;
+      document.getElementById('action-target-label').textContent = c ? c.title : '';
+      openModal('action-modal');
+    }
+
+    function handleActionSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('action-concern-id').value;
+      const c = appData.concerns.find(x => x.id === id);
+      if (c) {
+        c.actors.push({
+          name: document.getElementById('act-name').value.trim(),
+          phone: document.getElementById('act-phone').value.trim(),
+          role: document.getElementById('act-role').value.trim()
+        });
+      }
+      saveData(); renderAll(); e.target.reset(); closeModal('action-modal');
+      showToast('آمادگی شما برای اقدام ثبت شد.');
+    }
+
+    function openPMModal(type, id, label) {
+      document.getElementById('pm-target-type').value = type;
+      document.getElementById('pm-target-id').value = id;
+      document.getElementById('pm-target-label-val').value = label;
+      document.getElementById('pm-target-label').textContent = label;
+      openModal('pm-modal');
+    }
+
+    // Store private message strictly inside the admin inbox (never shown publicly)
+    function handlePrivateMessageSubmit(e) {
+      e.preventDefault();
+      appData.privateMessages.unshift({
+        id: 'pm-' + Date.now(),
+        targetType: document.getElementById('pm-target-type').value,
+        targetId: document.getElementById('pm-target-id').value,
+        targetLabel: document.getElementById('pm-target-label-val').value,
+        senderName: document.getElementById('pm-name').value.trim(),
+        senderPhone: document.getElementById('pm-phone').value.trim(),
+        text: document.getElementById('pm-text').value.trim(),
+        createdAt: new Date().toLocaleDateString('fa-IR')
+      });
+      saveData(); renderAll(); e.target.reset(); closeModal('pm-modal');
+      showToast('پیام شما ثبت شد و با نظارت تیم هماهنگی به مخاطب می‌رسد.');
+    }
+
+    // Render Sharif Street 7-day shift selector, tasks, and user's own reservations
+    function renderSharif() {
+      const myRes = appData.shiftReservations.filter(r => r.mine);
+      document.getElementById('my-res-count').textContent = toFa(myRes.length);
+
+      document.getElementById('sharif-days-bar').innerHTML = DAYS.map(d => `
+        <button onclick="selectedDay='${d}'; renderSharif();" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${selectedDay === d ? 'bg-navy text-white' : 'bg-surface text-slate-600 border border-slate-200'}">${d}</button>
+      `).join('');
+
+      document.getElementById('sharif-grid').innerHTML = appData.sharifTasks.map(t => {
+        const booked = appData.shiftReservations.filter(r => r.day === selectedDay && r.taskId === t.id);
+        const full = booked.length >= t.cap;
+        const pct = Math.min(100, Math.round((booked.length / t.cap) * 100));
+        return `
+          <article class="bg-white rounded-3xl p-5 border ${full ? 'border-rose-200 bg-rose-50/20' : 'border-slate-200/80'} shadow-card flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex justify-between text-[11px]"><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 font-bold">${selectedDay}</span><span class="font-bold ${full ? 'text-rose-700' : 'text-turquoise'}">${toFa(booked.length)} از ${toFa(t.cap)} نفر</span></div>
+              <h3 class="font-black text-base text-navy">${esc(t.title)}</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">${esc(t.desc)}</p>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ${full ? 'bg-rose-500' : 'bg-turquoise'}" style="width:${pct}%"></div></div>
+            </div>
+            <button ${full ? 'disabled' : `onclick="openShiftModal('${t.id}')"`} class="w-full py-2.5 rounded-xl text-xs font-extrabold ${full ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-turquoise hover:bg-turquoise-light text-white transition'}">
+              ${full ? 'ظرفیت تکمیل' : 'رزرو شیفت'}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('sharif-mine-view').innerHTML = myRes.length ? myRes.map(r => {
+        const t = appData.sharifTasks.find(x => x.id === r.taskId) || { title: 'کار حذف‌شده' };
+        return `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+            <div><div class="font-black text-sm text-navy">${esc(t.title)} — ${esc(r.day)}</div><div class="text-xs text-slate-500">${esc(r.name)} • ${esc(r.note)}</div></div>
+            <button onclick="cancelShift('${r.id}')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-extrabold">لغو رزرو</button>
+          </div>
+        `;
+      }).join('') : `<div class="bg-white rounded-3xl p-8 text-center text-sm text-slate-500">شما هنوز شیفتی رزرو نکرده‌اید.</div>`;
+    }
+
+    function openShiftModal(taskId) {
+      const t = appData.sharifTasks.find(x => x.id === taskId);
+      document.getElementById('shift-task-id').value = taskId;
+      document.getElementById('shift-target-label').textContent = `${t ? t.title : ''} — روز ${selectedDay}`;
+      openModal('shift-modal');
+    }
+
+    function handleShiftSubmit(e) {
+      e.preventDefault();
+      const taskId = document.getElementById('shift-task-id').value;
+      const t = appData.sharifTasks.find(x => x.id === taskId);
+      const count = appData.shiftReservations.filter(r => r.day === selectedDay && r.taskId === taskId).length;
+      if (!t || count >= t.cap) return showToast('ظرفیت این شیفت تکمیل است.', 'error');
+      appData.shiftReservations.unshift({
+        id: 'sr-' + Date.now(),
+        taskId,
+        day: selectedDay,
+        name: document.getElementById('sh-name').value.trim(),
+        phone: document.getElementById('sh-phone').value.trim(),
+        note: document.getElementById('sh-note').value.trim(),
+        mine: true
+      });
+      saveData(); renderAll(); e.target.reset(); closeModal('shift-modal');
+      showToast('شیفت شما در خیابان شریف ثبت شد.');
+    }
+
+    function cancelShift(id) {
+      appData.shiftReservations = appData.shiftReservations.filter(r => r.id !== id);
+      saveData(); renderAll(); showToast('رزرو شما لغو شد.');
+    }
+
+    function renderOrgs() {
+      document.getElementById('orgs-grid').innerHTML = appData.orgs.map(o => `
+        <article class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-card flex flex-col justify-between gap-3">
+          <div class="cursor-pointer space-y-2" onclick="toggleOrgDetails('${o.id}')">
+            <div class="flex justify-between text-[11px]">
+              <span class="px-2.5 py-0.5 rounded-lg bg-turquoise-soft text-turquoise font-bold">${esc(o.type)}</span>
+              <span class="text-slate-500">📍 ${esc(o.area)}</span>
+            </div>
+            <h3 class="font-black text-base text-navy">${esc(o.name)}</h3>
+            <p class="text-xs bg-saffron-soft/70 p-3 rounded-xl"><strong>نیازها:</strong> ${esc(o.needs)}</p>
+            <p class="text-xs bg-turquoise-soft/70 p-3 rounded-xl"><strong>امکانات قابل ارائه:</strong> ${esc(o.support)}</p>
+            <span class="text-xs text-turquoise font-bold inline-block pt-1">مشاهده معرفی و جزئیات بیشتر ▾</span>
+          </div>
+
+          <div id="org-details-${o.id}" class="hidden bg-surface p-4 rounded-2xl text-xs space-y-2.5 border border-slate-100">
+            <div><strong>معرفی کامل مجموعه و زمینه فعالیت:</strong> <p class="text-slate-700 mt-1 leading-relaxed">${esc(o.bio || 'توضیح تکمیلی ثبت نشده است.')}</p></div>
+            <div><strong>رابط مجموعه:</strong> <span class="text-navy font-bold">${esc(o.rep || 'تیم هماهنگی')}</span> <span class="text-slate-400">(شماره تماس محرمانه)</span></div>
+            <div><strong>همراهان متصل‌شده:</strong> ${o.linkedMembers && o.linkedMembers.length ? esc(o.linkedMembers.join('، ')) : '<span class="text-slate-400">هنوز همراهی متصل نشده است.</span>'}</div>
+          </div>
+
+          <button onclick="openPMModal('org', '${o.id}', 'مجموعه: ${esc(o.name)} (رابط: ${esc(o.rep)})')" class="w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200/80 text-xs font-bold transition">
+            ✉ گفت‌وگوی مستقیم و ارتباط با همراهان
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function toggleOrgDetails(id) {
+      document.getElementById(`org-details-${id}`)?.classList.toggle('hidden');
+    }
+
+    function renderCapacities() {
+      document.getElementById('capacities-grid').innerHTML = appData.capacities.map(c => {
+        const hasFile = Boolean(c.resumeData);
+        const hasLink = Boolean(c.resumeUrl);
+        return `
+          <article class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-card flex flex-col justify-between gap-3">
+            <div class="cursor-pointer space-y-2" onclick="toggleCapDetails('${c.id}')">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-black text-sm text-navy">${esc(c.name)}</div>
+                <span class="px-2 py-0.5 rounded-lg bg-surface border border-slate-200 text-[10px] font-bold text-slate-600">⏱ ${esc(c.hours)}</span>
+              </div>
+              <p class="text-xs bg-surface p-3 rounded-xl"><strong>تخصص‌ها:</strong> ${esc(c.skills)}</p>
+              <span class="text-xs text-turquoise font-bold inline-block">مشاهده معرفی و رزومه ▾</span>
+            </div>
+
+            <div id="cap-details-${c.id}" class="hidden bg-surface p-4 rounded-2xl text-xs space-y-2.5 border border-slate-100">
+              <div><strong>معرفی و سوابق:</strong> <p class="text-slate-700 mt-1 leading-relaxed">${esc(c.bio || 'توضیح تکمیلی ثبت نشده است.')}</p></div>
+              <div><strong>حوزه‌های علاقه:</strong> ${esc(c.interests || 'همکاری در هسته‌های فعال')}</div>
+              <div><strong>تیم‌ها و مجموعه‌های مرتبط:</strong> ${c.linkedTeams && c.linkedTeams.length ? esc(c.linkedTeams.join('، ')) : '<span class="text-slate-400">آماده اتصال به تیم‌ها</span>'}</div>
+              <div class="pt-2 border-t border-slate-200/70 space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="downloadResume('${c.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-turquoise hover:bg-turquoise-light text-white text-xs font-extrabold transition">
+                    ⬇ دریافت رزومه
+                  </button>
+                  ${hasLink ? `<a href="${esc(c.resumeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-navy text-xs font-bold hover:bg-slate-50 transition">مشاهده رزومه ↗</a>` : ''}
+                  ${hasFile && c.resumeName ? `<span class="text-[10px] text-slate-500 truncate max-w-[160px]" title="${esc(c.resumeName)}">${esc(c.resumeName)}</span>` : ''}
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-navy cursor-pointer hover:text-turquoise transition">
+                  <span>${hasFile ? '↻ به‌روزرسانی فایل رزومه' : '+ آپلود فایل رزومه برای این پروفایل'}</span>
+                  <input type="file" accept=".pdf,.doc,.docx,.txt,image/*" class="hidden" onchange="updateSpecialistResume('${c.id}', this)" />
+                </label>
+              </div>
+            </div>
+
+            <button onclick="openPMModal('capacity', '${c.id}', 'همراه: ${esc(c.name)}')" class="w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200/80 text-xs font-bold transition">
+              ✉ ارتباط مستقیم با نظارت تیم هماهنگی
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleCapDetails(id) {
+      document.getElementById(`cap-details-${id}`)?.classList.toggle('hidden');
+    }
+
+    // Upload or update resume file for an existing specialist card
+    function updateSpecialistResume(capId, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        showToast('حجم فایل رزومه نباید بیشتر از ۱.۵ مگابایت باشد.', 'error');
+        inputEl.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const c = appData.capacities.find(x => x.id === capId);
+        if (!c) return;
+        c.resumeName = file.name;
+        c.resumeData = evt.target.result;
+        saveData();
+        renderAll();
+        showToast(`فایل رزومه «${file.name}» با موفقیت ذخیره شد.`);
+      };
+      reader.onerror = function() {
+        showToast('خواندن فایل رزومه ناموفق بود.', 'error');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Download specialist resume (uploaded Data URL or generated UTF-8 text summary)
+    function downloadResume(capId) {
+      const c = appData.capacities.find(x => x.id === capId);
+      if (!c) return;
+      try {
+        const a = document.createElement('a');
+        if (c.resumeData) {
+          a.href = c.resumeData;
+          a.download = c.resumeName || `resume-${c.id}`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`رزومه «${c.name}» دانلود شد.`);
+          return;
+        }
+        const textContent = [
+          `رزومه و معرفی متخصص — هُما | هماورد مردمی ایران`,
+          `----------------------------------------`,
+          `نام و نام خانوادگی: ${c.name}`,
+          `تخصص‌ها و مهارت‌ها: ${c.skills}`,
+          `زمان آزاد هفتگی: ${c.hours}`,
+          `حوزه‌های علاقه: ${c.interests || 'همکاری در هسته‌های فعال'}`,
+          ``,
+          `معرفی، سوابق و تجربه‌ها:`,
+          `${c.bio || 'ثبت نشده'}`,
+          c.resumeUrl ? `\nلینک رزومه آنلاین: ${c.resumeUrl}` : ''
+        ].join('\n');
+        const blob = new Blob(['\uFEFF' + textContent], { type: 'text/plain;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = c.resumeName || `resume-${c.name.replace(/\s+/g, '-')}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`رزومه «${c.name}» دانلود شد.`);
+      } catch (err) {
+        console.error(err);
+        showToast('خطا در دریافت فایل رزومه.', 'error');
+      }
+    }
+
+    function renderCores() {
+      const cores = appData.concerns.filter(c => c.actors.length >= CORE_THRESHOLD);
+      document.getElementById('cores-grid').innerHTML = cores.length ? cores.map(c => `
+        <div class="bg-white rounded-3xl p-5 border border-emerald-200 shadow-card space-y-3">
+          <div class="flex justify-between text-[11px]"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold">هسته فعال • ${toFa(c.actors.length)} داوطلب</span><span>📍 ${esc(c.area)}</span></div>
+          <h3 class="font-black text-sm text-navy">${esc(c.title)}</h3>
+          <div class="space-y-1.5">
+            ${(c.tasks || []).map((t, i) => `<label class="flex items-center gap-2 p-2 rounded-xl bg-surface text-xs cursor-pointer"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${c.id}',${i})" class="accent-turquoise w-4 h-4 rounded" /><span class="${t.done ? 'line-through text-slate-400' : 'text-navy'}">${esc(t.text)}</span></label>`).join('')}
+          </div>
+          <div class="text-[11px] text-slate-500">همراهان: ${esc(c.actors.map(a => a.name.split(' ')[0]).join('، '))}</div>
+        </div>
+      `).join('') : `<div class="col-span-full bg-white rounded-3xl p-6 text-center text-xs text-slate-500">هنوز هسته‌ای به حد نصاب ۳ داوطلب نرسیده است.</div>`;
+    }
+
+    function toggleTask(cid, idx) {
+      const c = appData.concerns.find(x => x.id === cid);
+      if (!c || !c.tasks[idx]) return;
+      c.tasks[idx].done = !c.tasks[idx].done;
+      saveData(); renderCores();
+    }
+
+    function handleConcernSubmit(e) {
+      e.preventDefault();
+      const author = document.getElementById('c-author').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      appData.concerns.unshift({
+        id: 'c-' + Date.now(),
+        title: document.getElementById('c-title').value.trim(),
+        area: document.getElementById('c-area').value.trim(),
+        details: document.getElementById('c-details').value.trim(),
+        goals: document.getElementById('c-goals').value.split('،').join(',').split(',').map(s => s.trim()).filter(Boolean),
+        author,
+        authorFirst: author.split(' ')[0] || author,
+        phone,
+        tasks: [{ text: 'اولین هم‌فکری کوتاه و تقسیم کار', done: false }],
+        actors: [{ name: author, phone, role: 'ثبت‌کننده' }],
+        ideas: []
+      });
+      saveData(); renderAll(); e.target.reset(); closeModal('concern-modal'); switchTab('wall');
+      showToast('دغدغه یا ایده شما ثبت شد.');
+    }
+
+    function handleOrgSubmit(e) {
+      e.preventDefault();
+      appData.orgs.unshift({
+        id: 'o-' + Date.now(),
+        name: document.getElementById('o-name').value.trim(),
+        type: document.getElementById('o-type').value,
+        area: document.getElementById('o-area').value.trim(),
+        bio: document.getElementById('o-bio').value.trim(),
+        needs: document.getElementById('o-needs').value.trim(),
+        support: document.getElementById('o-support').value.trim(),
+        rep: document.getElementById('o-rep').value.trim(),
+        phone: document.getElementById('o-phone').value.trim(),
+        linkedMembers: []
+      });
+      saveData(); renderAll(); e.target.reset(); closeModal('org-modal'); switchTab('orgs');
+      showToast('مجموعه ثبت شد.');
+    }
+
+    function handleCapacitySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('cap-name').value.trim();
+      const phone = document.getElementById('cap-phone').value.trim();
+      const skills = document.getElementById('cap-skills').value.trim();
+      const hours = document.getElementById('cap-hours').value.trim();
+      const bio = document.getElementById('cap-bio').value.trim();
+      const resumeUrl = document.getElementById('cap-resume-link').value.trim();
+      const fileInput = document.getElementById('cap-resume-file');
+      const file = fileInput.files && fileInput.files[0];
+
+      const finalizeSave = (resumeName, resumeData) => {
+        appData.capacities.unshift({
+          id: 'cap-' + Date.now(),
+          name,
+          phone,
+          skills,
+          hours,
+          bio,
+          interests: 'همکاری در هسته‌های فعال',
+          linkedTeams: [],
+          resumeName: resumeName || '',
+          resumeData: resumeData || '',
+          resumeUrl
+        });
+        saveData(); renderAll(); e.target.reset(); closeModal('capacity-modal'); switchTab('capacities');
+        showToast('ظرفیت و رزومه شما ثبت شد.');
+      };
+
+      if (file) {
+        if (file.size > 1.5 * 1024 * 1024) {
+          showToast('حجم فایل رزومه نباید بیشتر از ۱.۵ مگابایت باشد.', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          finalizeSave(file.name, evt.target.result);
+        };
+        reader.onerror = function() {
+          showToast('خواندن فایل رزومه ناموفق بود.', 'error');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        finalizeSave('', '');
+      }
+    }
+
+    function handleGuidanceSubmit(e) {
+      e.preventDefault();
+      appData.guidance.unshift({
+        id: 'g-' + Date.now(),
+        name: document.getElementById('g-name').value.trim(),
+        phone: document.getElementById('g-phone').value.trim(),
+        topic: document.getElementById('g-topic').value,
+        note: document.getElementById('g-note').value.trim()
+      });
+      saveData(); renderAll(); e.target.reset();
+      showToast('درخواست هم‌فکری و راهنمایی ثبت شد.');
+    }
+
+    // Admin authentication check (password: 1404)
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      if (document.getElementById('admin-pass').value.trim() === '1404') {
+        closeModal('admin-auth-modal'); document.getElementById('admin-pass').value = '';
+        switchAdminTab('messages'); renderAdminAll(); openModal('admin-panel-modal');
+      } else showToast('رمز عبور اشتباه است.', 'error');
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(`admin-view-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(b => {
+        b.className = b.dataset.adminTab === tab
+          ? 'admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy text-white'
+          : 'admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-surface text-slate-600';
+      });
+    }
+
+    // Render all admin tabs with confidential phone numbers
+    function renderAdminAll() {
+      document.getElementById('admin-messages-list').innerHTML = appData.privateMessages.length
+        ? appData.privateMessages.map(m => `
+            <div class="bg-white p-3.5 rounded-2xl border border-amber-200 space-y-1">
+              <div class="flex flex-wrap justify-between gap-2">
+                <strong class="text-navy">${esc(m.senderName)} (${esc(m.senderPhone)})</strong>
+                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 font-bold">${esc(m.targetLabel)}</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${esc(m.text)}</p>
+              <div class="text-[10px] text-slate-400">${esc(m.createdAt)}</div>
+            </div>
+          `).join('')
+        : `<div class="bg-white p-6 rounded-2xl text-center text-slate-400">هنوز پیامی در صندوق نظارت ثبت نشده است.</div>`;
+
+      document.getElementById('admin-sharif-tasks').innerHTML = appData.sharifTasks.map(t => `
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex flex-col justify-between gap-2">
+          <div><strong class="text-navy">${esc(t.title)}</strong> <span class="text-turquoise font-bold">(ظرفیت: ${toFa(t.cap)})</span><p class="text-[11px] text-slate-500 mt-0.5">${esc(t.desc)}</p></div>
+          <div class="flex items-center justify-end gap-1.5 pt-1 border-t border-slate-100">
+            <button onclick="updateTaskCap('${t.id}', 1)" class="px-2 py-1 rounded bg-slate-100 font-bold">+۱</button>
+            <button onclick="updateTaskCap('${t.id}', -1)" class="px-2 py-1 rounded bg-slate-100 font-bold">-۱</button>
+            <button onclick="deleteSharifTask('${t.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-sharif-res').innerHTML = appData.shiftReservations.length
+        ? appData.shiftReservations.map(r => {
+            const t = appData.sharifTasks.find(x => x.id === r.taskId) || { title: 'حذف‌شده' };
+            return `<div class="p-2.5 rounded-xl bg-surface flex flex-wrap justify-between gap-2"><span><strong>${esc(r.name)}</strong> (${esc(r.phone)}) — ${esc(t.title)} (${esc(r.day)})</span><span class="text-slate-500">${esc(r.note)}</span></div>`;
+          }).join('')
+        : `<div class="text-slate-400">هنوز رزروی ثبت نشده است.</div>`;
+
+      document.getElementById('admin-concerns-list').innerHTML = appData.concerns.map(c => `
+        <div class="p-3 rounded-xl bg-surface border border-slate-200/70 space-y-1">
+          <div><strong class="text-navy">${esc(c.title)}</strong> — ${esc(c.author)} (${esc(c.phone)})</div>
+          <div class="text-[11px] text-slate-500">اقدام‌کنندگان: ${c.actors.map(a => `${esc(a.name)} (${esc(a.phone)})`).join('، ')}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-capacities-list').innerHTML = appData.capacities.map(c => `
+        <div class="p-3 rounded-xl bg-surface border border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <strong class="text-navy">${esc(c.name)}</strong> (${esc(c.phone)}) — ${esc(c.skills)}
+            <div class="text-[11px] text-slate-500 mt-0.5">${esc(c.bio || '')}</div>
+          </div>
+          <button type="button" onclick="downloadResume('${c.id}')" class="px-3 py-1.5 rounded-lg bg-turquoise text-white font-bold shrink-0">⬇ دریافت رزومه</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-guidance-list').innerHTML = appData.guidance.length
+        ? appData.guidance.map(g => `<div class="p-3 rounded-xl bg-surface border"><strong>${esc(g.name)} (${esc(g.phone)})</strong> — ${esc(g.topic)}<p class="text-slate-600 mt-0.5">${esc(g.note)}</p></div>`).join('')
+        : `<div class="text-slate-400">هنوز درخواست راهنمایی ثبت نشده است.</div>`;
+    }
+
+    function handleAdminAddSharifTask(e) {
+      e.preventDefault();
+      appData.sharifTasks.push({
+        id: 'st-' + Date.now(),
+        title: document.getElementById('st-title').value.trim(),
+        cap: Math.max(1, Number(document.getElementById('st-cap').value || 1)),
+        desc: document.getElementById('st-desc').value.trim()
+      });
+      saveData(); renderAll(); e.target.reset();
+      showToast('کار جدید اضافه شد.');
+    }
+
+    function updateTaskCap(id, delta) {
+      const t = appData.sharifTasks.find(x => x.id === id);
+      if (!t) return;
+      t.cap = Math.max(1, t.cap + delta);
+      saveData(); renderAll();
+    }
+
+    function deleteSharifTask(id) {
+      appData.sharifTasks = appData.sharifTasks.filter(x => x.id !== id);
+      saveData(); renderAll(); showToast('کار حذف شد.');
+    }
+
+    // Export UTF-8 BOM CSV files for Excel compatibility
+    function exportCSV(type) {
+      const map = {
+        concerns: [['عنوان', 'محدوده', 'ثبت‌کننده', 'تماس', 'تعداد داوطلب'], appData.concerns.map(c => [c.title, c.area, c.author, c.phone, c.actors.length])],
+        sharif: [['روز', 'کار', 'نام', 'تماس', 'توضیح'], appData.shiftReservations.map(r => [r.day, (appData.sharifTasks.find(t => t.id === r.taskId) || {}).title || r.taskId, r.name, r.phone, r.note])],
+        rizq: [['عنوان', 'واحد', 'تعداد'], appData.rizqCounters.map(r => [r.title, r.unit, r.count])],
+        orgs: [['نام', 'نوع', 'محدوده', 'معرفی کامل', 'نیازها', 'رابط', 'تماس'], appData.orgs.map(o => [o.name, o.type, o.area, o.bio || '', o.needs, o.rep, o.phone])],
+        capacities: [['نام', 'تماس', 'مهارت‌ها', 'زمان آزاد', 'معرفی و سوابق', 'وضعیت رزومه'], appData.capacities.map(c => [c.name, c.phone, c.skills, c.hours, c.bio || '', c.resumeData ? `فایل: ${c.resumeName}` : (c.resumeUrl || (c.bio ? 'خلاصه متنی' : 'ندارد'))])],
+        messages: [['فرستنده', 'تماس', 'مقصد', 'پیام', 'تاریخ'], appData.privateMessages.map(m => [m.senderName, m.senderPhone, m.targetLabel, m.text, m.createdAt])],
+        guidance: [['نام', 'تماس', 'موضوع', 'توضیح'], appData.guidance.map(g => [g.name, g.phone, g.topic, g.note])]
+      };
+      const [headers, rows] = map[type] || [[], []];
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `homa-${type}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast('فایل CSV با موفقیت دانلود شد.');
+    }
+
+    // Initialize application on window load
+    window.onload = function() {
+      switchTab('wall');
+      setWallFilter('all');
+      setSharifSubTab('schedule');
+      renderAll();
+    };
+  </script>
+</body>
+</html>
